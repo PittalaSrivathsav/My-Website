@@ -34,25 +34,37 @@ async function syncFromSupabase() {
     if (error || !data || data.length === 0) return;
 
     data.forEach(item => {
-      if (item.key && item.value) {
+      if (item.key && item.value !== undefined && item.key !== 'test_key') {
         if (item.key === 'skills') {
           localStorage.setItem(SKILLS_STORAGE_KEY, JSON.stringify(item.value));
           if (typeof renderSkillsFromState === 'function') renderSkillsFromState(item.value);
+
         } else if (item.key === 'about') {
-          localStorage.setItem(ABOUT_STORAGE_KEY, JSON.stringify(item.value));
-          if (typeof renderAboutFromState === 'function') renderAboutFromState(item.value);
+          const merged = { ...DEFAULT_ABOUT, ...item.value };
+          localStorage.setItem(ABOUT_STORAGE_KEY, JSON.stringify(merged));
+          if (typeof renderAboutFromState === 'function') renderAboutFromState(merged);
+
         } else if (item.key === 'resume') {
-          localStorage.setItem(RESUME_STORAGE_KEY, JSON.stringify(item.value));
+          const merged = { ...DEFAULT_RESUME, ...item.value };
+          localStorage.setItem(RESUME_STORAGE_KEY, JSON.stringify(merged));
           if (typeof renderResumeFromState === 'function') renderResumeFromState();
+
         } else if (item.key === 'projects') {
-          localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(item.value));
-          if (typeof renderProjectsFromState === 'function') renderProjectsFromState(item.value);
+          // projects is stored as an array
+          const arr = Array.isArray(item.value) ? item.value : [];
+          localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(arr));
+          if (typeof renderProjectsFromState === 'function') renderProjectsFromState(arr);
+
         } else if (item.key === 'experience') {
-          localStorage.setItem(EXPERIENCE_STORAGE_KEY, JSON.stringify(item.value));
-          if (typeof renderExperienceFromState === 'function') renderExperienceFromState(item.value);
+          const merged = Object.assign({}, item.value);
+          localStorage.setItem(EXPERIENCE_STORAGE_KEY, JSON.stringify(merged));
+          if (typeof renderExperienceFromState === 'function') renderExperienceFromState(merged);
+
         } else if (item.key === 'contact') {
-          localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(item.value));
-          if (typeof renderContactFromState === 'function') renderContactFromState(item.value);
+          // Merge with defaults so missing fields still have values
+          const merged = { ...DEFAULT_CONTACT, ...item.value };
+          localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(merged));
+          if (typeof renderContactFromState === 'function') renderContactFromState(merged);
         }
       }
     });
