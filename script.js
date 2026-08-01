@@ -37,7 +37,7 @@ async function syncFromSupabase() {
       if (item.key && item.value) {
         if (item.key === 'skills') {
           localStorage.setItem(SKILLS_STORAGE_KEY, JSON.stringify(item.value));
-          if (typeof renderSkillsFromState === 'function') renderSkillsFromState();
+          if (typeof renderSkillsFromState === 'function') renderSkillsFromState(item.value);
         } else if (item.key === 'about') {
           localStorage.setItem(ABOUT_STORAGE_KEY, JSON.stringify(item.value));
           if (typeof renderAboutFromState === 'function') renderAboutFromState(item.value);
