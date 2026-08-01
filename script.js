@@ -2,6 +2,68 @@
    PORTFOLIO SCRIPTS
    ============================== */
 
+const SUPABASE_URL = 'https://trmqeiebncrqbarvxdwy.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRybXFlaWVibmNycWJhcnZ4ZHd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU1NjU0NzIsImV4cCI6MjEwMTE0MTQ3Mn0.maMbo04nbz0kk04KsjjSrKC0TREOasDUtol19IWJPsQ';
+let supabaseClient = null;
+
+if (window.supabase) {
+  try {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  } catch (e) {
+    console.error('Supabase init error:', e);
+  }
+}
+
+async function saveToSupabase(key, value) {
+  if (!supabaseClient) return;
+  try {
+    await supabaseClient
+      .from('portfolio_settings')
+      .upsert({ key, value, updated_at: new Date().toISOString() });
+  } catch (err) {
+    console.error('Supabase save error:', err);
+  }
+}
+
+async function syncFromSupabase() {
+  if (!supabaseClient) return;
+  try {
+    const { data, error } = await supabaseClient
+      .from('portfolio_settings')
+      .select('*');
+    if (error || !data || data.length === 0) return;
+
+    data.forEach(item => {
+      if (item.key && item.value) {
+        if (item.key === 'skills') {
+          localStorage.setItem(SKILLS_STORAGE_KEY, JSON.stringify(item.value));
+          if (typeof renderSkillsFromState === 'function') renderSkillsFromState();
+        } else if (item.key === 'about') {
+          localStorage.setItem(ABOUT_STORAGE_KEY, JSON.stringify(item.value));
+          if (typeof renderAboutFromState === 'function') renderAboutFromState(item.value);
+        } else if (item.key === 'resume') {
+          localStorage.setItem(RESUME_STORAGE_KEY, JSON.stringify(item.value));
+          if (typeof renderResumeFromState === 'function') renderResumeFromState();
+        } else if (item.key === 'projects') {
+          localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(item.value));
+          if (typeof renderProjectsFromState === 'function') renderProjectsFromState(item.value);
+        } else if (item.key === 'experience') {
+          localStorage.setItem(EXPERIENCE_STORAGE_KEY, JSON.stringify(item.value));
+          if (typeof renderExperienceFromState === 'function') renderExperienceFromState(item.value);
+        } else if (item.key === 'contact') {
+          localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(item.value));
+          if (typeof renderContactFromState === 'function') renderContactFromState(item.value);
+        }
+      }
+    });
+  } catch (err) {
+    console.error('Supabase sync error:', err);
+  }
+}
+
+// Trigger initial sync
+syncFromSupabase();
+
 const ADMIN_PASSWORD = '223366';
 const SKILLS_STORAGE_KEY = 'portfolio-skills-data';
 const ABOUT_STORAGE_KEY = 'portfolio-about-data';
@@ -84,6 +146,7 @@ function loadSkillsState() {
 
 function saveSkillsState(state) {
   localStorage.setItem(SKILLS_STORAGE_KEY, JSON.stringify(state));
+  saveToSupabase('skills', state);
 }
 
 /* Helper to get existing static DOM icon from website skills board */
@@ -229,6 +292,7 @@ function loadAboutState() {
 
 function saveAboutState(state) {
   localStorage.setItem(ABOUT_STORAGE_KEY, JSON.stringify(state));
+  saveToSupabase('about', state);
 }
 
 function renderAboutFromState(state) {
@@ -282,6 +346,7 @@ function loadResumeState() {
 
 function saveResumeState(state) {
   localStorage.setItem(RESUME_STORAGE_KEY, JSON.stringify(state));
+  saveToSupabase('resume', state);
 }
 
 function renderResumeFromState() {
@@ -544,6 +609,7 @@ function loadProjectsState() {
 
 function saveProjectsState(state) {
   localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(state));
+  saveToSupabase('projects', state);
 }
 
 function renderProjectsFromState(projects) {
@@ -878,6 +944,7 @@ function loadExperienceState() {
 
 function saveExperienceState(state) {
   localStorage.setItem(EXPERIENCE_STORAGE_KEY, JSON.stringify(state));
+  saveToSupabase('experience', state);
 }
 
 function renderExperienceFromState(state) {
@@ -1221,6 +1288,7 @@ function loadContactState() {
 
 function saveContactState(state) {
   localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(state));
+  saveToSupabase('contact', state);
 }
 
 function renderContactFromState(state) {
