@@ -44,8 +44,8 @@ const DEFAULT_ABOUT = {
 
 const DEFAULT_RESUME = {
   fileData: '',
-  fileName: '',
-  url: ''
+  fileName: 'Srivathsav_Pittala_Resume.pdf',
+  url: 'resume.pdf'
 };
 
 let adminUnlocked = false;
@@ -291,27 +291,18 @@ function renderResumeFromState() {
     document.getElementById('about-dl-btn')
   ].filter(Boolean);
 
-  const resumeTarget = state.fileData || state.url;
-  const fileName = state.fileName || 'Resume.pdf';
+  const resumeTarget = state.fileData || state.url || 'resume.pdf';
+  const fileName = state.fileName || 'Srivathsav_Pittala_Resume.pdf';
 
   downloadBtns.forEach(btn => {
-    if (resumeTarget) {
-      btn.href = resumeTarget;
-      btn.setAttribute('download', fileName);
-      if (state.url && !state.fileData) {
-        btn.target = '_blank';
-      } else {
-        btn.removeAttribute('target');
-      }
-      btn.onclick = null;
+    btn.href = resumeTarget;
+    btn.setAttribute('download', fileName);
+    if (state.url && state.url.startsWith('http')) {
+      btn.target = '_blank';
     } else {
-      btn.href = '#';
-      btn.removeAttribute('download');
-      btn.onclick = (e) => {
-        e.preventDefault();
-        alert('No resume uploaded yet. Click the admin button at the bottom right to upload your resume!');
-      };
+      btn.removeAttribute('target');
     }
+    btn.onclick = null;
   });
 }
 
