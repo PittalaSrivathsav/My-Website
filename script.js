@@ -61,8 +61,6 @@ async function syncFromSupabase() {
   }
 }
 
-// Trigger initial sync
-syncFromSupabase();
 
 const ADMIN_PASSWORD = '223366';
 const SKILLS_STORAGE_KEY = 'portfolio-skills-data';
@@ -1812,6 +1810,9 @@ function initAll() {
   renderProjectsFromState(loadProjectsState());
   renderExperienceFromState(loadExperienceState());
   renderContactFromState(loadContactState());
+
+  // Sync from Supabase cloud after DOM render functions are ready
+  syncFromSupabase();
 
   /* Restore saved tool names */
   try {
