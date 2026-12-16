@@ -1873,6 +1873,8 @@ function initAll() {
     const card = document.getElementById(id);
     if (card) card.addEventListener('click', () => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }));
   });
+  const certCard = document.getElementById('card-certifications');
+  if (certCard) certCard.addEventListener('click', () => { window.location.href = 'certifications.html'; });
 
   /* Scroll down btn */
   const scrollDownBtn = document.getElementById('scroll-down');

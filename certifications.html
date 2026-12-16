@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certifications | Srivathsav</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236C63FF'/%3E%3Cstop offset='100%25' stop-color='%2300D4FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='18' fill='%230A0A0F'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Arial' font-size='72' font-weight='800' fill='url(%23g)'%3ES%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Certifications and verified credentials of Srivathsav Pittala." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="nav-logo" style="text-decoration:none;">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 7H4C2.9 7 2 7.9 2 9V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V9C22 7.9 21.1 7 20 7Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">Srivathsav</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#home" class="nav-link">Home</a></li>
+      <li><a href="index.html#about" class="nav-link">About</a></li>
+      <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+      <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+      <li><a href="certifications.html" class="nav-link active">Certifications</a></li>
+      <li><a href="index.html#experience" class="nav-link">Experience</a></li>
+      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <a href="index.html#contact" class="lets-talk-btn" style="text-decoration:none;">
+      Let's Talk
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== CERTIFICATIONS PAGE ===== -->
+  <main class="certifications-page-main">
+    <section id="certifications" class="certifications-section">
+
+      <!-- Top header strip -->
+      <div class="about-header-strip">
+        <div class="about-header-left">
+          <span class="about-strip-num">04_</span>
+          <span class="about-strip-title">CERTIFICATIONS</span>
+          <div class="strip-line"></div>
+        </div>
+        <div class="about-header-right">
+          <div class="strip-line-right"></div>
+          <span class="about-strip-right">// VERIFIED CREDENTIALS</span>
+          <div class="strip-line-right"></div>
+        </div>
+      </div>
+
+      <!-- Section Title -->
+      <div class="cert-title-area">
+        <h1 class="cert-big-title">
+          <span class="proj-title-white">MY </span><span class="proj-title-gradient">CERTIFICATIONS</span>
+        </h1>
+        <p class="cert-subtitle">Industry-recognized credentials and verified certificates.</p>
+      </div>
+
+      <!-- Certifications Grid (populated dynamically by JS) -->
+      <div class="certifications-grid" id="certifications-grid">
+        <div class="proj-empty-state" id="cert-empty-state" style="grid-column: 1 / -1;">
+          <div class="proj-empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <p class="proj-empty-title">No certifications added yet</p>
+          <p class="proj-empty-sub">Click the admin icon at the bottom right to add your certifications!</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===== ADMIN FLOATING BUTTON & CERTIFICATIONS EDITOR ===== -->
+  <button class="skills-admin-fab" id="cert-admin-fab" type="button" aria-label="Manage Certifications" title="Manage Certifications">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+  </button>
+
+  <div class="skills-admin-backdrop" id="cert-admin-backdrop" hidden>
+    <!-- Password Dialog -->
+    <div class="skills-admin-dialog" id="cert-pw-dialog" role="dialog" aria-modal="true" aria-labelledby="cert-pw-title" hidden>
+      <div class="skills-admin-header">
+        <div>
+          <p class="skills-admin-eyebrow">Admin access</p>
+          <h3 id="cert-pw-title">Unlock Admin Panel</h3>
+        </div>
+        <button class="skills-admin-close" type="button" data-close-cert-admin aria-label="Close">&#x2715;</button>
+      </div>
+      <p class="skills-admin-copy">Enter the admin password to edit Certifications &amp; post certificate images.</p>
+      <label class="skills-admin-label" for="cert-pw-input">Password</label>
+      <input id="cert-pw-input" class="skills-admin-input" type="password" autocomplete="current-password" placeholder="Enter password" />
+      <p class="skills-admin-error" id="cert-pw-error" hidden>Invalid password. Try again.</p>
+      <div class="skills-admin-actions">
+        <button type="button" class="skills-admin-button secondary" data-close-cert-admin>Cancel</button>
+        <button type="button" class="skills-admin-button primary" id="cert-unlock-btn">Unlock</button>
+      </div>
+    </div>
+
+    <!-- Certifications Editor Modal -->
+    <div class="skills-admin-dialog skills-admin-editor" id="cert-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="cert-editor-title" hidden>
+      <div class="skills-admin-header">
+        <div>
+          <p class="skills-admin-eyebrow">Admin mode</p>
+          <h3 id="cert-editor-title">Certifications Editor</h3>
+        </div>
+        <button class="skills-admin-close" type="button" data-close-cert-admin aria-label="Close">&#x2715;</button>
+      </div>
+
+      <p class="skills-admin-copy">Add or update certifications and upload certificate images. Changes are saved in this browser.</p>
+
+      <div class="admin-tab-content active">
+        <div class="skills-admin-form" id="certifications-editor-form"></div>
+      </div>
+
+      <div class="skills-admin-actions skills-admin-actions-spread">
+        <button type="button" class="skills-admin-button secondary" id="cert-reset-btn">Clear all</button>
+        <div class="skills-admin-actions-inline">
+          <button type="button" class="skills-admin-button secondary" data-close-cert-admin>Close</button>
+          <button type="button" class="skills-admin-button primary" id="cert-save-btn">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CERTIFICATE IMAGE LIGHTBOX ===== -->
+  <div class="cert-lightbox-backdrop" id="cert-lightbox" hidden>
+    <div class="cert-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="cert-lightbox-title">
+      <div class="cert-lightbox-header">
+        <div>
+          <h3 id="cert-lightbox-title"></h3>
+          <p id="cert-lightbox-issuer"></p>
+        </div>
+        <button class="skills-admin-close" type="button" id="cert-lightbox-close" aria-label="Close">&#x2715;</button>
+      </div>
+      <div class="cert-lightbox-body">
+        <img id="cert-lightbox-img" src="" alt="Certificate preview" />
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (() => {
+      const SUPABASE_URL = 'https://trmqeiebncrqbarvxdwy.supabase.co';
+      const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRybXFlaWVibmNycWJhcnZ4ZHd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU1NjU0NzIsImV4cCI6MjEwMTE0MTQ3Mn0.maMbo04nbz0kk04KsjjSrKC0TREOasDUtol19IWJPsQ';
+      const ADMIN_PASSWORD = '223366';
+      const CERTIFICATIONS_STORAGE_KEY = 'portfolio-certifications-data';
+
+      let supabaseClient = null;
+      if (window.supabase) {
+        try {
+          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        } catch (e) {
+          console.error('Supabase init error:', e);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function loadCerts() {
+        try {
+          const raw = localStorage.getItem(CERTIFICATIONS_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      async function saveCerts(state) {
+        localStorage.setItem(CERTIFICATIONS_STORAGE_KEY, JSON.stringify(state));
+        if (!supabaseClient) return;
+        try {
+          await supabaseClient
+            .from('portfolio_settings')
+            .upsert({ key: 'certifications', value: state, updated_at: new Date().toISOString() });
+        } catch (err) {
+          console.error('Supabase save error:', err);
+        }
+      }
+
+      async function syncCertsFromSupabase() {
+        if (!supabaseClient) return;
+        try {
+          const { data, error } = await supabaseClient
+            .from('portfolio_settings')
+            .select('*')
+            .eq('key', 'certifications')
+            .maybeSingle();
+          if (!error && data && Array.isArray(data.value)) {
+            localStorage.setItem(CERTIFICATIONS_STORAGE_KEY, JSON.stringify(data.value));
+            renderCerts(data.value);
+          }
+        } catch (err) {
+          console.error('Supabase sync error:', err);
+        }
+      }
+
+      function getBadgeIcon(badge) {
+        switch (badge) {
+          case 'microsoft':
+            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2V2zm10.5 0H22v9.5h-9.5V2zM2 12.5h9.5V22H2v-9.5zm10.5 0H22V22h-9.5v-9.5z"/></svg>`;
+          case 'google':
+            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`;
+          case 'databricks':
+            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`;
+          case 'ibm':
+            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/></svg>`;
+          default:
+            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
+        }
+      }
+
+      function renderCerts(certs) {
+        const grid = document.getElementById('certifications-grid');
+        if (!grid) return;
+
+        const list = Array.isArray(certs) ? certs : [];
+        grid.innerHTML = '';
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="proj-empty-state" id="cert-empty-state" style="grid-column: 1 / -1;">
+              <div class="proj-empty-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <p class="proj-empty-title">No certifications added yet</p>
+              <p class="proj-empty-sub">Click the admin icon at the bottom right to add your certifications!</p>
+            </div>`;
+          return;
+        }
+
+        list.forEach(cert => {
+          const badgeKey = ['microsoft', 'google', 'databricks', 'ibm'].includes(cert.badge) ? cert.badge : 'default';
+          const card = document.createElement('article');
+          card.className = 'cert-card';
+
+          const safeTitle = escapeHtml(cert.title || 'Untitled Certification');
+          const safeImage = escapeHtml(cert.image || '');
+          const imageMarkup = safeImage
+            ? `<div class="cert-card-img-wrap"><img src="${safeImage}" alt="${safeTitle}" class="cert-card-img" /></div>`
+            : '';
+
+          const verifyAction = cert.credentialUrl
+            ? `<a href="${escapeHtml(cert.credentialUrl)}" target="_blank" rel="noopener" class="cert-verify-link">View Credential ↗</a>`
+            : '';
+
+          card.innerHTML = `
+            ${imageMarkup}
+            <div class="cert-card-top">
+              <div class="cert-issuer-badge cert-issuer-${badgeKey}">
+                ${getBadgeIcon(badgeKey)}
+              </div>
+              <span class="cert-category-pill">${escapeHtml(cert.category || 'Certification')}</span>
+            </div>
+            <h3 class="cert-card-title">${safeTitle}</h3>
+            <p class="cert-card-issuer">${escapeHtml(cert.issuer)}</p>
+            <p class="cert-card-desc">${escapeHtml(cert.desc)}</p>
+            <div class="cert-card-footer">
+              <span class="cert-verified">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Verified Credential
+              </span>
+              ${verifyAction}
+            </div>
+          `;
+          if (safeImage) {
+            card.classList.add('cert-card-clickable');
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('a')) return;
+              openLightbox(cert.image, cert.title || 'Certificate', cert.issuer || '');
+            });
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      function reIndexCertCards(container) {
+        container.querySelectorAll('[data-cert-row]').forEach((card, i) => {
+          const headerTitle = card.querySelector('[data-cert-header-title]');
+          const titleVal = card.querySelector('[data-cert-title]')?.value;
+          if (headerTitle) {
+            headerTitle.textContent = `Certification #${i + 1}: ${titleVal || 'New Certification'}`;
+          }
+        });
+      }
+
+      function buildCertsEditorForm(form) {
+        const certs = loadCerts();
+        form.innerHTML = '';
+
+        const listContainer = document.createElement('div');
+        listContainer.id = 'certifications-admin-list';
+
+        const addCertCard = (cert, index) => {
+          const card = document.createElement('div');
+          card.className = 'skills-admin-group';
+          card.dataset.certRow = 'true';
+
+          const safeTitle = escapeHtml(cert.title);
+          const safeIssuer = escapeHtml(cert.issuer);
+          const safeCategory = escapeHtml(cert.category);
+          const safeDesc = escapeHtml(cert.desc);
+          const safeUrl = escapeHtml(cert.credentialUrl);
+          const safeImage = escapeHtml(cert.image);
+          const badge = cert.badge || 'default';
+
+          const previewInner = safeImage
+            ? `<img src="${safeImage}" alt="certificate preview" />`
+            : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+
+          card.innerHTML = `
+            <div class="skills-admin-group-header" style="display:flex; justify-content:space-between; align-items:center;">
+              <h4 data-cert-header-title>Certification #${index + 1}: ${safeTitle || 'New Certification'}</h4>
+              <button type="button" class="skills-admin-delete-btn" title="Remove Certification" aria-label="Remove Certification">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="about-field-block">
+              <label class="about-field-label">Certification Title</label>
+              <input class="skills-admin-row-input" type="text" data-cert-title value="${safeTitle}" placeholder="e.g. Prompt Engineering with GitHub Copilot" />
+            </div>
+
+            <div class="about-field-block" style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+              <div>
+                <label class="about-field-label">Issuer</label>
+                <input class="skills-admin-row-input" type="text" data-cert-issuer value="${safeIssuer}" placeholder="e.g. Microsoft" />
+              </div>
+              <div>
+                <label class="about-field-label">Category Pill</label>
+                <input class="skills-admin-row-input" type="text" data-cert-category value="${safeCategory}" placeholder="e.g. AI & Developer Tools" />
+              </div>
+            </div>
+
+            <div class="about-field-block" style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+              <div>
+                <label class="about-field-label">Badge Theme</label>
+                <select class="skills-admin-row-input" data-cert-badge>
+                  <option value="microsoft" ${badge === 'microsoft' ? 'selected' : ''}>Microsoft</option>
+                  <option value="google" ${badge === 'google' ? 'selected' : ''}>Google Cloud</option>
+                  <option value="databricks" ${badge === 'databricks' ? 'selected' : ''}>Databricks</option>
+                  <option value="ibm" ${badge === 'ibm' ? 'selected' : ''}>IBM</option>
+                  <option value="default" ${badge === 'default' ? 'selected' : ''}>Generic Award</option>
+                </select>
+              </div>
+              <div>
+                <label class="about-field-label">Credential URL (optional)</label>
+                <input class="skills-admin-row-input" type="url" data-cert-url value="${safeUrl}" placeholder="https://..." />
+              </div>
+            </div>
+
+            <div class="about-field-block">
+              <label class="about-field-label">Description</label>
+              <textarea class="skills-admin-row-input about-textarea" data-cert-desc rows="2" placeholder="Brief summary of skills covered...">${safeDesc}</textarea>
+            </div>
+
+            <div class="about-field-block">
+              <label class="about-field-label">Certificate Image</label>
+              <input type="hidden" data-cert-image value="${safeImage}" />
+              <div class="proj-admin-image-row">
+                <div class="proj-admin-img-preview" data-cert-img-preview>
+                  ${previewInner}
+                </div>
+                <label class="skills-admin-button secondary" style="cursor:pointer; margin:0; padding:0.4rem 0.8rem; font-size:0.8rem;">
+                  Upload Image
+                  <input type="file" accept="image/*" class="cert-admin-file-input" style="display:none;" />
+                </label>
+                <button type="button" class="skills-admin-url-btn cert-admin-url-btn" title="Paste Certificate Image URL" style="height:34px; padding:0 10px;">
+                  URL
+                </button>
+              </div>
+            </div>
+          `;
+
+          const titleInput = card.querySelector('[data-cert-title]');
+          const headerTitle = card.querySelector('[data-cert-header-title]');
+          const imageInput = card.querySelector('[data-cert-image]');
+          const fileInput = card.querySelector('.cert-admin-file-input');
+          const urlBtn = card.querySelector('.cert-admin-url-btn');
+          const previewBox = card.querySelector('[data-cert-img-preview]');
+          const deleteBtn = card.querySelector('.skills-admin-delete-btn');
+
+          const updatePreview = () => {
+            const val = imageInput.value.trim();
+            if (val) {
+              previewBox.innerHTML = `<img src="${escapeHtml(val)}" alt="certificate preview" onerror="this.onerror=null;this.parentElement.innerHTML='<span style=\\'font-size:0.6rem;color:#ef4444;\\'>Error</span>';" />`;
+            } else {
+              previewBox.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+            }
+          };
+
+          fileInput.addEventListener('change', () => {
+            const file = fileInput.files[0];
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = (e) => {
+                imageInput.value = e.target.result;
+                updatePreview();
+              };
+              reader.readAsDataURL(file);
+            }
+          });
+
+          urlBtn.addEventListener('click', () => {
+            const url = prompt('Paste Certificate Image URL:', imageInput.value);
+            if (url !== null) {
+              imageInput.value = url.trim();
+              updatePreview();
+            }
+          });
+
+          titleInput.addEventListener('input', () => {
+            const idx = Array.from(listContainer.querySelectorAll('[data-cert-row]')).indexOf(card);
+            headerTitle.textContent = `Certification #${idx + 1}: ${titleInput.value || 'New Certification'}`;
+          });
+
+          deleteBtn.addEventListener('click', () => {
+            card.remove();
+            reIndexCertCards(listContainer);
+          });
+
+          return card;
+        };
+
+        certs.forEach((cert, i) => listContainer.appendChild(addCertCard(cert, i)));
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'skills-admin-add-btn';
+        addBtn.style.marginTop = '1rem';
+        addBtn.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Certification`;
+
+        addBtn.addEventListener('click', () => {
+          const currentCount = listContainer.querySelectorAll('[data-cert-row]').length;
+          const newCard = addCertCard({ title: '', issuer: '', category: '', badge: 'default', desc: '', credentialUrl: '', image: '' }, currentCount);
+          listContainer.appendChild(newCard);
+          newCard.querySelector('[data-cert-title]').focus();
+        });
+
+        form.appendChild(listContainer);
+        form.appendChild(addBtn);
+      }
+
+      function openLightbox(imageSrc, title, issuer) {
+        const lightbox = document.getElementById('cert-lightbox');
+        const imgEl = document.getElementById('cert-lightbox-img');
+        const titleEl = document.getElementById('cert-lightbox-title');
+        const issuerEl = document.getElementById('cert-lightbox-issuer');
+        if (!lightbox || !imgEl) return;
+        imgEl.src = imageSrc;
+        imgEl.alt = title || 'Certificate';
+        if (titleEl) titleEl.textContent = title || 'Certificate';
+        if (issuerEl) issuerEl.textContent = issuer || '';
+        lightbox.hidden = false;
+        document.body.classList.add('admin-modal-open');
+      }
+
+      function closeLightbox() {
+        const lightbox = document.getElementById('cert-lightbox');
+        const imgEl = document.getElementById('cert-lightbox-img');
+        if (!lightbox) return;
+        lightbox.hidden = true;
+        if (imgEl) imgEl.src = '';
+        document.body.classList.remove('admin-modal-open');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderCerts(loadCerts());
+        syncCertsFromSupabase();
+
+        /* Lightbox close handlers */
+        const lightbox = document.getElementById('cert-lightbox');
+        const lightboxClose = document.getElementById('cert-lightbox-close');
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightbox) {
+          lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox();
+        });
+
+        /* Mobile menu toggle */
+        const hamburger = document.getElementById('hamburger');
+        const navLinksContainer = document.getElementById('nav-links');
+        if (hamburger && navLinksContainer) {
+          hamburger.addEventListener('click', () => {
+            const isOpen = navLinksContainer.classList.toggle('mobile-open');
+            hamburger.classList.toggle('open', isOpen);
+          });
+        }
+
+        /* Admin portal */
+        const fab = document.getElementById('cert-admin-fab');
+        const backdrop = document.getElementById('cert-admin-backdrop');
+        const pwDialog = document.getElementById('cert-pw-dialog');
+        const editorDialog = document.getElementById('cert-editor-dialog');
+        const pwInput = document.getElementById('cert-pw-input');
+        const pwError = document.getElementById('cert-pw-error');
+        const unlockBtn = document.getElementById('cert-unlock-btn');
+        const saveBtn = document.getElementById('cert-save-btn');
+        const resetBtn = document.getElementById('cert-reset-btn');
+        const editorForm = document.getElementById('certifications-editor-form');
+
+        const openBackdrop = () => { backdrop.hidden = false; document.body.classList.add('admin-modal-open'); };
+        const closeAll = () => {
+          backdrop.hidden = true;
+          pwDialog.hidden = true;
+          editorDialog.hidden = true;
+          pwError.hidden = true;
+          pwInput.value = '';
+          document.body.classList.remove('admin-modal-open');
+        };
+
+        fab.addEventListener('click', () => {
+          openBackdrop();
+          pwDialog.hidden = false;
+          editorDialog.hidden = true;
+          pwError.hidden = true;
+          pwInput.value = '';
+          setTimeout(() => pwInput.focus(), 50);
+        });
+
+        unlockBtn.addEventListener('click', () => {
+          if (pwInput.value.trim() !== ADMIN_PASSWORD) {
+            pwError.hidden = false;
+            pwInput.select();
+            return;
+          }
+          pwDialog.hidden = true;
+          editorDialog.hidden = false;
+          buildCertsEditorForm(editorForm);
+        });
+
+        pwInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') unlockBtn.click();
+        });
+
+        saveBtn.addEventListener('click', () => {
+          const rows = editorForm.querySelectorAll('[data-cert-row]');
+          const state = Array.from(rows).map(row => ({
+            title: (row.querySelector('[data-cert-title]')?.value || '').trim(),
+            issuer: (row.querySelector('[data-cert-issuer]')?.value || '').trim(),
+            category: (row.querySelector('[data-cert-category]')?.value || '').trim(),
+            badge: (row.querySelector('[data-cert-badge]')?.value || 'default').trim(),
+            credentialUrl: (row.querySelector('[data-cert-url]')?.value || '').trim(),
+            image: (row.querySelector('[data-cert-image]')?.value || '').trim(),
+            desc: (row.querySelector('[data-cert-desc]')?.value || '').trim()
+          })).filter(c => c.title !== '' || c.issuer !== '' || c.image !== '');
+
+          saveCerts(state);
+          renderCerts(state);
+          closeAll();
+        });
+
+        resetBtn.addEventListener('click', () => {
+          if (!confirm('Clear all certifications?')) return;
+          saveCerts([]);
+          renderCerts([]);
+          buildCertsEditorForm(editorForm);
+        });
+
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop || e.target.closest('[data-close-cert-admin]')) closeAll();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
