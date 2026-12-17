@@ -199,7 +199,7 @@ function createPillItem(item) {
     : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
 
   div.innerHTML = `
-    <div class="pill-icon" style="color:#8b5cf6;">
+    <div class="pill-icon" style="color:#B46A55;">
       ${iconContent}
     </div>
     <span>${norm.name}</span>`;
@@ -214,7 +214,7 @@ function createToolItem(item) {
 
   const iconContent = norm.logo
     ? `<img src="${norm.logo}" alt="${norm.name}" class="skill-custom-logo tool-logo-size" />`
-    : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
 
   div.innerHTML = `
     ${iconContent}
@@ -414,7 +414,7 @@ function buildSkillsEditorForm(editorForm) {
       } else if (existingDomIcon) {
         initialIconHtml = existingDomIcon;
       } else {
-        initialIconHtml = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+        initialIconHtml = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
       }
 
       row.innerHTML = `
@@ -456,7 +456,7 @@ function buildSkillsEditorForm(editorForm) {
           if (domIconHtml) {
             avatarInner.innerHTML = domIconHtml;
           } else {
-            avatarInner.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+            avatarInner.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
           }
         }
       };
@@ -690,7 +690,7 @@ function buildProjectsEditorForm(form) {
 
     const previewInner = safeImage
       ? `<img src="${safeImage}" alt="preview" />`
-      : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+      : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
 
     card.innerHTML = `
       <div class="skills-admin-group-header" style="display:flex; justify-content:space-between; align-items:center;">
@@ -750,7 +750,7 @@ function buildProjectsEditorForm(form) {
       if (val) {
         previewBox.innerHTML = `<img src="${val}" alt="preview" onerror="this.onerror=null;this.parentElement.innerHTML='<span style=\\'font-size:0.6rem;color:#ef4444;\\'>Error</span>';" />`;
       } else {
-        previewBox.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+        previewBox.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
       }
     };
 
@@ -817,7 +817,7 @@ function buildHomeEditorForm(homeForm) {
   const state = loadResumeState();
   const currentStatus = state.fileName
     ? `<span style="color:#4ade80; font-weight:600;">✓ Attached File: ${state.fileName}</span>`
-    : (state.url ? `<span style="color:#38bdf8; font-weight:600;">✓ Link: ${state.url}</span>` : `<span style="color:var(--text-gray);">No resume uploaded yet</span>`);
+    : (state.url ? `<span style="color:#9A5643; font-weight:600;">✓ Link: ${state.url}</span>` : `<span style="color:var(--text-gray);">No resume uploaded yet</span>`);
 
   homeForm.innerHTML = `
     <div class="skills-admin-group">
@@ -831,7 +831,7 @@ function buildHomeEditorForm(homeForm) {
 
       <div class="about-field-block">
         <label class="about-field-label">Current Resume Status</label>
-        <div id="resume-status-box" style="padding:0.75rem 1rem; background:rgba(255,255,255,0.05); border:1px solid rgba(139,92,246,0.3); border-radius:8px; font-size:0.875rem;">
+        <div id="resume-status-box" style="padding:0.75rem 1rem; background:rgba(11, 19, 32, ); border:1px solid rgba(180, 106, 85,0.3); border-radius:8px; font-size:0.875rem;">
           ${currentStatus}
         </div>
       </div>
@@ -986,7 +986,7 @@ function renderExperienceFromState(state) {
       const nodeClass = isEven ? 'node-purple' : 'node-cyan';
       const textClass = isEven ? 'purple-text' : 'cyan-text';
       const bgClass   = isEven ? 'purple-bg' : 'cyan-bg';
-      const strokeCol = isEven ? '#a78bfa' : '#38bdf8';
+      const strokeCol = isEven ? '#B46A55' : '#9A5643';
 
       const div = document.createElement('div');
       div.className = 'exp-timeline-item';
@@ -1071,7 +1071,7 @@ function buildExperienceEditorForm(experienceForm) {
     <div class="skills-admin-group">
       <div class="skills-admin-group-header">
         <h4 style="display:flex;align-items:center;gap:8px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="18" y2="18"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2.5" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="18" y2="18"/></svg>
           Header Strip
         </h4>
       </div>
@@ -1095,7 +1095,7 @@ function buildExperienceEditorForm(experienceForm) {
     <div class="skills-admin-group">
       <div class="skills-admin-group-header">
         <h4 style="display:flex;align-items:center;gap:8px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h8m-8 6h16"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9A5643" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h8m-8 6h16"/></svg>
           Main Title & Subtitle
         </h4>
       </div>
@@ -1113,14 +1113,14 @@ function buildExperienceEditorForm(experienceForm) {
     <div class="skills-admin-group">
       <div class="skills-admin-group-header">
         <h4 style="display:flex;align-items:center;gap:8px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           Top Stat Cards (3 Highlights)
         </h4>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
         ${(state.topStats || []).map((st, i) => `
-          <div class="about-field-block" style="background:rgba(139,92,246,0.05);padding:10px;border-radius:10px;border:1px solid rgba(139,92,246,0.15);">
-            <label class="about-field-label" style="color:#a78bfa;">Card #${i + 1}</label>
+          <div class="about-field-block" style="background:rgba(180, 106, 85,0.05);padding:10px;border-radius:10px;border:1px solid rgba(180, 106, 85,0.15);">
+            <label class="about-field-label" style="color:#B46A55;">Card #${i + 1}</label>
             <input class="skills-admin-row-input" type="text" data-exp-top-num="${i}" value="${(st.num || '').replace(/"/g, '&quot;')}" placeholder="Number (e.g. 5+)" style="margin-bottom:6px;" />
             <input class="skills-admin-row-input" type="text" data-exp-top-label="${i}" value="${(st.label || '').replace(/\n/g, ' ').replace(/"/g, '&quot;')}" placeholder="Label (e.g. Projects Completed)" />
           </div>
@@ -1132,11 +1132,11 @@ function buildExperienceEditorForm(experienceForm) {
     <div class="skills-admin-group">
       <div class="skills-admin-group-header">
         <h4 style="display:flex;align-items:center;gap:8px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9A5643" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           Experience Timeline
         </h4>
       </div>
-      <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin:-4px 0 10px;">Each entry shows as a card in the timeline. Alternates purple / cyan color automatically.</p>
+      <p style="font-size:0.75rem;color:rgba(11, 19, 32, );margin:-4px 0 10px;">Each entry shows as a card in the timeline. Alternates purple / cyan color automatically.</p>
       <div class="skills-admin-list" id="exp-timeline-list"></div>
       <button type="button" class="skills-admin-add-btn" id="exp-add-timeline-btn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -1148,15 +1148,15 @@ function buildExperienceEditorForm(experienceForm) {
     <div class="skills-admin-group">
       <div class="skills-admin-group-header">
         <h4 style="display:flex;align-items:center;gap:8px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
           What I've Gained (4 Cards)
         </h4>
       </div>
-      <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin:-4px 0 10px;">Shown on the right column of the experience section.</p>
+      <p style="font-size:0.75rem;color:rgba(11, 19, 32, );margin:-4px 0 10px;">Shown on the right column of the experience section.</p>
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
         ${(state.gained || []).map((g, i) => `
-          <div class="about-field-block" style="background:rgba(56,189,248,0.04);padding:10px;border-radius:10px;border:1px solid rgba(56,189,248,0.12);">
-            <label class="about-field-label" style="color:#38bdf8;">Item #${i + 1}</label>
+          <div class="about-field-block" style="background:rgba(180, 106, 85,0.04);padding:10px;border-radius:10px;border:1px solid rgba(180, 106, 85,0.12);">
+            <label class="about-field-label" style="color:#9A5643;">Item #${i + 1}</label>
             <input class="skills-admin-row-input" type="text" data-exp-gained-title="${i}" value="${(g.title || '').replace(/"/g, '&quot;')}" placeholder="Title (e.g. Technical Skills)" style="margin-bottom:6px;" />
             <input class="skills-admin-row-input" type="text" data-exp-gained-desc="${i}" value="${(g.desc || '').replace(/"/g, '&quot;')}" placeholder="Description" />
           </div>
@@ -1169,11 +1169,11 @@ function buildExperienceEditorForm(experienceForm) {
     <div class="skills-admin-group">
       <div class="skills-admin-group-header">
         <h4 style="display:flex;align-items:center;gap:8px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="#a78bfa"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#B46A55"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
           Bottom Quote Banner
         </h4>
       </div>
-      <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin:-4px 0 10px;">The last phrase of the quote is automatically highlighted in blue.</p>
+      <p style="font-size:0.75rem;color:rgba(11, 19, 32, );margin:-4px 0 10px;">The last phrase of the quote is automatically highlighted in blue.</p>
       <div class="about-field-block">
         <label class="about-field-label">Quote Text</label>
         <textarea id="exp-input-quote-text" class="skills-admin-row-input about-textarea" rows="2" placeholder="Experience quote...">${state.quote?.text || ''}</textarea>
@@ -1187,7 +1187,7 @@ function buildExperienceEditorForm(experienceForm) {
 
   const addTimelineRow = (item, i) => {
     const row = document.createElement('div');
-    row.style.cssText = 'background:rgba(255,255,255,0.03);border:1px solid rgba(139,92,246,0.2);border-radius:12px;padding:14px;margin-bottom:12px;';
+    row.style.cssText = 'background:rgba(11, 19, 32, );border:1px solid rgba(180, 106, 85,0.2);border-radius:12px;padding:14px;margin-bottom:12px;';
     row.dataset.timelineRow = 'true';
 
     const safeRole    = (item.role || '').replace(/"/g, '&quot;');
@@ -1199,8 +1199,8 @@ function buildExperienceEditorForm(experienceForm) {
 
     row.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span style="font-size:0.78rem;font-weight:700;color:#a78bfa;display:flex;align-items:center;gap:6px;">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span style="font-size:0.78rem;font-weight:700;color:#B46A55;display:flex;align-items:center;gap:6px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           Entry #${i + 1}
         </span>
         <button type="button" class="skills-admin-delete-btn" title="Remove Entry" style="padding:4px 8px;">
@@ -1373,7 +1373,7 @@ function renderContactFromState(state) {
     footerTextNode.innerHTML = `
       <span class="cnt-dots">- • -</span>
       ${highlightHtml}
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#8b5cf6" style="display:inline-block;vertical-align:middle;margin-left:4px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#B46A55" style="display:inline-block;vertical-align:middle;margin-left:4px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
       <span class="cnt-dots">- • -</span>
     `;
   }
@@ -1989,7 +1989,7 @@ function initAll() {
 
   /* Cursor glow */
   const cursorGlow = document.createElement('div');
-  cursorGlow.style.cssText = 'position:fixed;width:300px;height:300px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(139,92,246,0.06) 0%,transparent 70%);transform:translate(-50%,-50%);z-index:1;transition:opacity 0.3s;';
+  cursorGlow.style.cssText = 'position:fixed;width:300px;height:300px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(180, 106, 85,0.06) 0%,transparent 70%);transform:translate(-50%,-50%);z-index:1;transition:opacity 0.3s;';
   document.body.appendChild(cursorGlow);
   window.addEventListener('mousemove', (e) => { cursorGlow.style.left = e.clientX + 'px'; cursorGlow.style.top = e.clientY + 'px'; });
 
@@ -2019,7 +2019,7 @@ function initAll() {
     dq.addEventListener('change', (e) => { if (!e.matches) resetTilt(); });
   }
 
-  console.log('%c Portfolio loaded! 🚀', 'color: #8B5CF6; font-size: 16px; font-weight: bold;');
+  console.log('%c Portfolio loaded! 🚀', 'color: #B46A55; font-size: 16px; font-weight: bold;');
 }
 
 
@@ -2055,4 +2055,86 @@ if (document.readyState === 'loading') {
       });
     });
   });
+})();
+
+
+/* ==============================
+   EDITORIAL 3D TILT & SCROLL REVEAL
+   ============================== */
+(function initEditorial3DEffects() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const tiltConfigs = [
+    { selector: '.hex-scene', maxTilt: 14, scale: 1.03, perspective: 900 },
+    { selector: '.tech-box', maxTilt: 7, scale: 1.015, perspective: 1100 },
+    { selector: '.about-card', maxTilt: 8, scale: 1.02, perspective: 1000 },
+    { selector: '.hex-badge', maxTilt: 12, scale: 1.04, perspective: 800 },
+    { selector: '.proj-card', maxTilt: 9, scale: 1.025, perspective: 1000 },
+    { selector: '.cert-card', maxTilt: 9, scale: 1.025, perspective: 1000 },
+    { selector: '.exp-timeline-card', maxTilt: 6, scale: 1.015, perspective: 1100 },
+    { selector: '.exp-stat-card', maxTilt: 10, scale: 1.03, perspective: 900 },
+    { selector: '.contact-form-box', maxTilt: 4, scale: 1.01, perspective: 1200 },
+  ];
+
+  function bindTilt(el, maxTilt, scale, perspective) {
+    if (el.dataset.tiltBound === '1') return;
+    el.dataset.tiltBound = '1';
+    el.classList.add('tilt-3d-target');
+
+    el.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 900) return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rx = (0.5 - py) * (maxTilt * 2);
+      const ry = (px - 0.5) * (maxTilt * 2);
+
+      el.classList.add('is-tilting');
+      el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      el.style.transform = `perspective(${perspective}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
+    });
+
+    el.addEventListener('mouseleave', () => {
+      el.classList.remove('is-tilting');
+      el.style.transform = '';
+    });
+  }
+
+  function scanAndBindTilts() {
+    tiltConfigs.forEach(({ selector, maxTilt, scale, perspective }) => {
+      document.querySelectorAll(selector).forEach((el) => bindTilt(el, maxTilt, scale, perspective));
+    });
+  }
+
+  scanAndBindTilts();
+
+  // Re-bind dynamically rendered project/cert/experience cards
+  const observer = new MutationObserver(() => scanAndBindTilts());
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  // 3D Scroll Reveal for cards and section titles
+  const revealTargets = document.querySelectorAll(
+    '.about-card, .tech-box, .proj-card, .cert-card, .exp-timeline-card, .exp-stat-card, .contact-form-box'
+  );
+
+  if ('IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed-3d');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealTargets.forEach((el) => {
+      el.classList.add('reveal-3d');
+      revealObs.observe(el);
+    });
+  }
 })();

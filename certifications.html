@@ -4,24 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Certifications | Srivathsav</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236C63FF'/%3E%3Cstop offset='100%25' stop-color='%2300D4FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='18' fill='%230A0A0F'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Arial' font-size='72' font-weight='800' fill='url(%23g)'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23B46A55'/%3E%3Cstop offset='100%25' stop-color='%239A5643'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='%23F2EFE8'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Arial' font-size='68' font-weight='800' fill='url(%23g)'%3ES%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Certifications and verified credentials of Srivathsav Pittala." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body>
 
   <!-- ===== NAVBAR ===== -->
   <nav class="navbar scrolled" id="navbar">
     <a href="index.html" class="nav-logo" style="text-decoration:none;">
-      <div class="logo-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 7H4C2.9 7 2 7.9 2 9V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V9C22 7.9 21.1 7 20 7Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
       <span class="logo-text">Srivathsav</span>
     </a>
 
@@ -163,6 +157,7 @@
       const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRybXFlaWVibmNycWJhcnZ4ZHd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU1NjU0NzIsImV4cCI6MjEwMTE0MTQ3Mn0.maMbo04nbz0kk04KsjjSrKC0TREOasDUtol19IWJPsQ';
       const ADMIN_PASSWORD = '223366';
       const CERTIFICATIONS_STORAGE_KEY = 'portfolio-certifications-data';
+      let isAdminUnlocked = false;
 
       let supabaseClient = null;
       if (window.supabase) {
@@ -236,11 +231,19 @@
         }
       }
 
+      function getSortedCerts(certs) {
+        const list = Array.isArray(certs) ? certs : [];
+        const pinned = list.filter(c => Boolean(c && c.pinned));
+        const unpinned = list.filter(c => !c || !c.pinned);
+        return [...pinned, ...unpinned];
+      }
+
       function renderCerts(certs) {
         const grid = document.getElementById('certifications-grid');
         if (!grid) return;
 
-        const list = Array.isArray(certs) ? certs : [];
+        const rawList = Array.isArray(certs) ? certs : [];
+        const list = getSortedCerts(rawList);
         grid.innerHTML = '';
 
         if (list.length === 0) {
@@ -255,10 +258,11 @@
           return;
         }
 
-        list.forEach(cert => {
+        list.forEach((cert) => {
           const badgeKey = ['microsoft', 'google', 'databricks', 'ibm'].includes(cert.badge) ? cert.badge : 'default';
+          const isPinned = Boolean(cert.pinned);
           const card = document.createElement('article');
-          card.className = 'cert-card';
+          card.className = 'cert-card' + (isPinned ? ' cert-card-pinned' : '');
 
           const safeTitle = escapeHtml(cert.title || 'Untitled Certification');
           const safeImage = escapeHtml(cert.image || '');
@@ -270,7 +274,22 @@
             ? `<a href="${escapeHtml(cert.credentialUrl)}" target="_blank" rel="noopener" class="cert-verify-link">View Credential ↗</a>`
             : '';
 
+          const pinnedBadgeMarkup = isPinned
+            ? `<span class="cert-pinned-badge" title="Pinned important certificate">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3H8v2h1v5.5L6.5 13v2H11v6h2v-6h4.5v-2L15 10.5V5h1V3z"/></svg>
+                Pinned
+              </span>`
+            : '';
+
+          const adminPinBtnMarkup = isAdminUnlocked
+            ? `<button type="button" class="cert-admin-pin-btn ${isPinned ? 'is-pinned' : ''}" title="${isPinned ? 'Unpin certificate' : 'Pin important certificate'}" aria-label="${isPinned ? 'Unpin certificate' : 'Pin certificate'}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${isPinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                <span>${isPinned ? 'Pinned' : 'Pin'}</span>
+              </button>`
+            : '';
+
           card.innerHTML = `
+            ${pinnedBadgeMarkup || adminPinBtnMarkup ? `<div class="cert-card-pin-bar">${pinnedBadgeMarkup}${adminPinBtnMarkup}</div>` : ''}
             ${imageMarkup}
             <div class="cert-card-top">
               <div class="cert-issuer-badge cert-issuer-${badgeKey}">
@@ -289,10 +308,32 @@
               ${verifyAction}
             </div>
           `;
+
+          if (isAdminUnlocked) {
+            const pinBtn = card.querySelector('.cert-admin-pin-btn');
+            if (pinBtn) {
+              pinBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!isAdminUnlocked) return;
+                const current = loadCerts();
+                const target = current.find(c =>
+                  c.title === cert.title &&
+                  c.issuer === cert.issuer &&
+                  c.credentialUrl === cert.credentialUrl
+                );
+                if (target) {
+                  target.pinned = !Boolean(target.pinned);
+                  saveCerts(current);
+                  renderCerts(current);
+                }
+              });
+            }
+          }
+
           if (safeImage) {
             card.classList.add('cert-card-clickable');
             card.addEventListener('click', (e) => {
-              if (e.target.closest('a')) return;
+              if (e.target.closest('a') || e.target.closest('.cert-admin-pin-btn')) return;
               openLightbox(cert.image, cert.title || 'Certificate', cert.issuer || '');
             });
           }
@@ -329,17 +370,25 @@
           const safeUrl = escapeHtml(cert.credentialUrl);
           const safeImage = escapeHtml(cert.image);
           const badge = cert.badge || 'default';
+          const isPinned = Boolean(cert.pinned);
+          card.dataset.certPinned = isPinned ? 'true' : 'false';
 
           const previewInner = safeImage
             ? `<img src="${safeImage}" alt="certificate preview" />`
-            : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+            : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
 
           card.innerHTML = `
-            <div class="skills-admin-group-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="skills-admin-group-header" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
               <h4 data-cert-header-title>Certification #${index + 1}: ${safeTitle || 'New Certification'}</h4>
-              <button type="button" class="skills-admin-delete-btn" title="Remove Certification" aria-label="Remove Certification">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
+              <div style="display:flex; align-items:center; gap:0.45rem;">
+                <button type="button" class="cert-admin-pin-btn ${isPinned ? 'is-pinned' : ''}" data-cert-pin-btn title="${isPinned ? 'Unpin certificate' : 'Pin important certificate'}" aria-pressed="${isPinned}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="${isPinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                  <span>${isPinned ? 'Pinned' : 'Pin'}</span>
+                </button>
+                <button type="button" class="skills-admin-delete-btn" title="Remove Certification" aria-label="Remove Certification">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
             </div>
 
             <div class="about-field-block">
@@ -405,13 +454,28 @@
           const urlBtn = card.querySelector('.cert-admin-url-btn');
           const previewBox = card.querySelector('[data-cert-img-preview]');
           const deleteBtn = card.querySelector('.skills-admin-delete-btn');
+          const pinBtn = card.querySelector('[data-cert-pin-btn]');
+
+          if (pinBtn) {
+            pinBtn.addEventListener('click', () => {
+              const nextPinned = card.dataset.certPinned !== 'true';
+              card.dataset.certPinned = nextPinned ? 'true' : 'false';
+              pinBtn.classList.toggle('is-pinned', nextPinned);
+              pinBtn.setAttribute('aria-pressed', String(nextPinned));
+              pinBtn.title = nextPinned ? 'Unpin certificate' : 'Pin important certificate';
+              const span = pinBtn.querySelector('span');
+              const svg = pinBtn.querySelector('svg');
+              if (span) span.textContent = nextPinned ? 'Pinned' : 'Pin';
+              if (svg) svg.setAttribute('fill', nextPinned ? 'currentColor' : 'none');
+            });
+          }
 
           const updatePreview = () => {
             const val = imageInput.value.trim();
             if (val) {
               previewBox.innerHTML = `<img src="${escapeHtml(val)}" alt="certificate preview" onerror="this.onerror=null;this.parentElement.innerHTML='<span style=\\'font-size:0.6rem;color:#ef4444;\\'>Error</span>';" />`;
             } else {
-              previewBox.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+              previewBox.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B46A55" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
             }
           };
 
@@ -460,7 +524,7 @@
 
         addBtn.addEventListener('click', () => {
           const currentCount = listContainer.querySelectorAll('[data-cert-row]').length;
-          const newCard = addCertCard({ title: '', issuer: '', category: '', badge: 'default', desc: '', credentialUrl: '', image: '' }, currentCount);
+          const newCard = addCertCard({ title: '', issuer: '', category: '', badge: 'default', desc: '', credentialUrl: '', image: '', pinned: false }, currentCount);
           listContainer.appendChild(newCard);
           newCard.querySelector('[data-cert-title]').focus();
         });
@@ -543,11 +607,17 @@
 
         fab.addEventListener('click', () => {
           openBackdrop();
-          pwDialog.hidden = false;
-          editorDialog.hidden = true;
-          pwError.hidden = true;
-          pwInput.value = '';
-          setTimeout(() => pwInput.focus(), 50);
+          if (isAdminUnlocked) {
+            pwDialog.hidden = true;
+            editorDialog.hidden = false;
+            buildCertsEditorForm(editorForm);
+          } else {
+            pwDialog.hidden = false;
+            editorDialog.hidden = true;
+            pwError.hidden = true;
+            pwInput.value = '';
+            setTimeout(() => pwInput.focus(), 50);
+          }
         });
 
         unlockBtn.addEventListener('click', () => {
@@ -556,8 +626,10 @@
             pwInput.select();
             return;
           }
+          isAdminUnlocked = true;
           pwDialog.hidden = true;
           editorDialog.hidden = false;
+          renderCerts(loadCerts());
           buildCertsEditorForm(editorForm);
         });
 
@@ -574,7 +646,8 @@
             badge: (row.querySelector('[data-cert-badge]')?.value || 'default').trim(),
             credentialUrl: (row.querySelector('[data-cert-url]')?.value || '').trim(),
             image: (row.querySelector('[data-cert-image]')?.value || '').trim(),
-            desc: (row.querySelector('[data-cert-desc]')?.value || '').trim()
+            desc: (row.querySelector('[data-cert-desc]')?.value || '').trim(),
+            pinned: row.dataset.certPinned === 'true'
           })).filter(c => c.title !== '' || c.issuer !== '' || c.image !== '');
 
           saveCerts(state);
